@@ -1366,6 +1366,7 @@ export type CoreEnrolledCourseData = CoreEnrolledCourseBasicData & {
     progress?: number | null; // Progress percentage.
     completed?: boolean; //  @since 3.6. Whether the course is completed.
     marker?: number; //  @since 3.6. Course section marker.
+    markerid?: number; //  Course section marker ID.
     lastaccess?: number; // @since 3.6. Last access to the course (timestamp).
     isfavourite?: boolean; // If the user marked this course a favourite.
     hidden?: boolean; // If the user hide the course from the dashboard.
@@ -1412,6 +1413,7 @@ export type CoreCourseSearchedData = CoreCourseBasicSearchedData & {
     lang?: string; // Forced course language.
     theme?: string; // Name of the forced theme.
     marker?: number; // Current course marker.
+    markerid?: number; // Current course marker ID.
     legacyfiles?: number; // If legacy files are enabled.
     calendartype?: string; // Calendar type.
     timecreated?: number; // Time when the course was created.

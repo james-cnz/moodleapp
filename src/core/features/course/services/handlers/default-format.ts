@@ -78,6 +78,31 @@ export class CoreCourseFormatDefaultHandler implements CoreCourseFormatHandler {
         course: CoreCourseAnyCourseData,
         sections: CoreCourseSection[],
     ): Promise<CoreCourseFormatCurrentSectionData<CoreCourseSection>> {
+        let markerid: number | undefined;
+
+        // We need the "markerid" to determine the current section.
+        if ('markerid' in course) {
+            // We already have it.
+            markerid = course.markerid;
+        } else {
+            // Try to retrieve the marker ID.
+            const courseData = await CorePromiseUtils.ignoreErrors(CoreCourses.getCourseByField('id', course.id));
+
+            markerid = courseData?.markerid;
+        }
+
+        if (markerid && markerid > 0) {
+            // Find the marked section.
+            const section = sections.find((sect) => sect.id == markerid);
+
+            if (section) {
+                return {
+                    section,
+                    forceSelected: true,
+                };
+            }
+        }
+
         let marker: number | undefined;
 
         // We need the "marker" to determine the current section.
